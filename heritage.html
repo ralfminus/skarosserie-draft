@@ -225,8 +225,63 @@
       </div>
     </section>
 
+    <!-- 7-STUFEN-STUDIO-PROZESSKETTE (Reihenfolge A — direkter Vergleichsblock) -->
+    <section class="scroll-transform-section scroll-transform-section--p9" id="heritageProcess9" aria-labelledby="heritageP9Title">
+      <div class="container">
+        <div class="scroll-transform-head">
+          <div>
+            <span class="eyebrow" data-i18n="p9_eyebrow">Prozess-Vergleich · Ausführliche Kette (Reihenfolge A)</span>
+            <h2 class="serif" id="heritageP9Title" style="font-size:clamp(2rem, 4.1vw, 3.3rem); margin-top:var(--s1);" data-i18n="p9_title">Jeder Schritt vom Original bis zum geprüften Neuteil.</h2>
+          </div>
+          <a class="p9-skip-btn" href="#heritageEssays" data-i18n="p9_skip">Überspringen ↓</a>
+        </div>
+
+        <div class="scroll-stage scroll-stage--p9" id="p9Stage">
+          <img class="p9-layer p9-layer--1" src="assets/heritage-scroll-1-schadteil.jpg" alt="Schritt 1: Korrodiertes rotes Original-Schadteil auf der Spannvorrichtung">
+          <img class="p9-layer p9-layer--2" src="assets/heritage-p9-2-scannen.jpg" alt="Schritt 2: Optisches 3D-Scannen mit blauer Streifenlichtprojektion und Referenzmarken" loading="lazy">
+          <img class="p9-layer p9-layer--3" src="assets/heritage-scroll-2-scan.jpg" alt="Schritt 3: Polygonisierung der Punktewolke in ein 3D-Scan-Dreiecksnetz" loading="lazy">
+          <img class="p9-layer p9-layer--4" src="assets/heritage-p9-5-cnc-fraesen.jpg" alt="Schritt 4: 5-Achs-CNC-Fräsen des massiven petrolfarbenen Ureol-Formwerkzeugs" loading="lazy">
+          <img class="p9-layer p9-layer--5" src="assets/heritage-p9-7-handarbeit.jpg" alt="Schritt 5: Meister-Handfinish des Blankblech-Kotflügels auf dem Ureol-Klopfwerkzeug" loading="lazy">
+          <img class="p9-layer p9-layer--6" src="assets/heritage-p9-8-messung.jpg" alt="Schritt 6: Finale 3D-Validierung mit grünem Soll-Ist-Toleranz-Overlay unter 0,02 mm" loading="lazy">
+          <img class="p9-layer p9-layer--7" src="assets/heritage-scroll-3-neuteil.jpg" alt="Schritt 7: Einbaufertiges Class-A-Blankblech-Neuteil im Studio-Licht" loading="lazy">
+
+          <div class="p9-laser p9-laser--v p9-laser--cyan" id="p9LaserCyan" aria-hidden="true"></div>
+          <div class="p9-laser p9-laser--h p9-laser--cyan" id="p9LaserHoriz" aria-hidden="true"></div>
+          <div class="p9-laser p9-laser--v p9-laser--copper" id="p9LaserCopper" aria-hidden="true"></div>
+          <div class="p9-laser p9-laser--v p9-laser--green" id="p9LaserGreen" aria-hidden="true"></div>
+          <div class="p9-laser p9-laser--v p9-laser--white" id="p9LaserWhite" aria-hidden="true"></div>
+
+          <div class="scroll-hud">
+            <span class="scroll-hud__badge" id="p9Badge">01 · Bauteil alt</span>
+            <span class="scroll-hud__badge" id="p9Pct">0 %</span>
+          </div>
+        </div>
+
+        <div class="scroll-scrubber-wrap">
+          <span class="mono" style="font-size:0.68rem; color:var(--cinema-muted); letter-spacing:0.1em; white-space:nowrap;">01</span>
+          <input type="range" class="scroll-scrubber" id="p9Scrubber" min="0" max="100" value="0" aria-label="Ausführliche Prozesskette manuell steuern">
+          <span class="mono" style="font-size:0.68rem; color:var(--cinema-muted); letter-spacing:0.1em; white-space:nowrap;">07</span>
+        </div>
+
+        <div class="p9-caliper" role="tablist" aria-label="Prozessschritte">
+          <button type="button" class="p9-tick is-active" data-p9-step="0" data-tone="copper"><strong>01</strong><span data-i18n="p9_t1">Bauteil alt</span></button>
+          <button type="button" class="p9-tick" data-p9-step="1" data-tone="cyan"><strong>02</strong><span data-i18n="p9_t2">3D-Scan</span></button>
+          <button type="button" class="p9-tick" data-p9-step="2" data-tone="cyan"><strong>03</strong><span data-i18n="p9_t3">Polygon-Netz</span></button>
+          <button type="button" class="p9-tick" data-p9-step="3" data-tone="cyan"><strong>04</strong><span data-i18n="p9_t4">CNC-Ureol</span></button>
+          <button type="button" class="p9-tick" data-p9-step="4" data-tone="copper"><strong>05</strong><span data-i18n="p9_t5">Handfinish</span></button>
+          <button type="button" class="p9-tick" data-p9-step="5" data-tone="green"><strong>06</strong><span data-i18n="p9_t6">3D-Messung</span></button>
+          <button type="button" class="p9-tick" data-p9-step="6" data-tone="white"><strong>07</strong><span data-i18n="p9_t7">Neuteil</span></button>
+        </div>
+
+        <div class="p9-caption-bar" id="p9CaptionBar">
+          <h3 id="p9CaptionTitle" data-i18n="p9_h1">01 · Ausgangszustand: Bauteil alt</h3>
+          <p id="p9CaptionDesc" data-i18n="p9_d1">Verbeulte, korrodierte oder fragmentierte Originalsubstanz — unsere Referenz für Geometrie, Charakter und historische Linienführung.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Editorial Photo Essays (#F6F5F2 Warm Alabaster) -->
-    <section class="chapter">
+    <section class="chapter" id="heritageEssays">
       <div class="container" style="display:grid; gap:var(--s16);">
         <div class="mag-spread">
           <div class="photo-duo">

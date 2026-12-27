@@ -83,6 +83,30 @@ const TRANSLATIONS = {
     ht_s1_t: "01 · Original-Schadteil",
     ht_s2_t: "02 · 3D-Digitalisierungsnetz",
     ht_s3_t: "03 · Class-A-Neuteil",
+    p9_eyebrow: "Prozess-Vergleich · Ausführliche Kette (Reihenfolge A)",
+    p9_title: "Jeder Schritt vom Original bis zum geprüften Neuteil.",
+    p9_skip: "Überspringen ↓",
+    p9_t1: "Bauteil alt",
+    p9_t2: "3D-Scan",
+    p9_t3: "Polygon-Netz",
+    p9_t4: "CNC-Ureol",
+    p9_t5: "Handfinish",
+    p9_t6: "3D-Messung",
+    p9_t7: "Neuteil",
+    p9_h1: "01 · Ausgangszustand: Bauteil alt",
+    p9_d1: "Verbeulte, korrodierte oder fragmentierte Originalsubstanz — unsere Referenz für Geometrie, Charakter und historische Linienführung.",
+    p9_h2: "02 · Optisches 3D-Scannen",
+    p9_d2: "Berührungslose Blaulicht-Streifenlichtprojektion mit optischen Referenzmarken erfasst jede Kontur auf unter 0,02 mm.",
+    p9_h3: "03 · Punktewolke → Polygonisieren",
+    p9_d3: "Aus Millionen Messpunkten entsteht ein geschlossenes 3D-Dreiecksnetz als digitale Grundlage für die Class-A-Flächenrückführung.",
+    p9_h4: "04 · Werkzeug 5-Achs-CNC-fräsen",
+    p9_d4: "Direkt aus dem CAD entsteht der massive, formstabile Ureol-Formklotz auf unseren 5-Achs-Simultanfräszentren.",
+    p9_h5: "05 · Von Hand nacharbeiten (Meisterfinish)",
+    p9_d5: "Auf dem gefrästen Klopfwerkzeug vollendet die Meisterhand scharfe Lichtkanten, Radien und Bördelkanten — 0 g Spachtel.",
+    p9_h6: "06 · Finale 3D-Validierung (< 0,02 mm)",
+    p9_d6: "Der optische Soll/Ist-Abgleich im grünen Toleranzbereich beweist volle Maßhaltigkeit — Plug & Play und einbaufertig.",
+    p9_h7: "07 · Einbaufertiges Class-A-Neuteil",
+    p9_d7: "Reines, kaltverfestigtes Blankblech mit 100 % originaler Optik und überlegener Beulsteifigkeit (+35 %).",
     hf1: "Großflächen bis 3,5 m ohne Stückelung",
     hf2: "Elastisches Verdichten (Kaltverfestigung)",
     hf3: "Handformung am Ureol-Werkzeug",
@@ -379,6 +403,30 @@ const TRANSLATIONS = {
     ht_s1_t: "01 · Damaged Original",
     ht_s2_t: "02 · 3D Scan Wireframe",
     ht_s3_t: "03 · Class-A New Panel",
+    p9_eyebrow: "Process Comparison · Full Studio Chain (Order A)",
+    p9_title: "Every step from original remnant to verified new panel.",
+    p9_skip: "Skip ↓",
+    p9_t1: "Old Part",
+    p9_t2: "3D Scan",
+    p9_t3: "Polygon Mesh",
+    p9_t4: "CNC Tooling",
+    p9_t5: "Hand Finish",
+    p9_t6: "3D Inspection",
+    p9_t7: "New Panel",
+    p9_h1: "01 · Initial State: Original Damaged Part",
+    p9_d1: "Dented, corroded, or fragmented original substance — our exact reference for geometry and historic lines.",
+    p9_h2: "02 · Optical 3D Scanning",
+    p9_d2: "Non-contact blue-light fringe projection with optical tracking markers captures every contour down to < 0.02 mm.",
+    p9_h3: "03 · Point Cloud → Polygon Mesh",
+    p9_d3: "Millions of measured points form a watertight 3D triangulation mesh as the foundation for Class-A surfacing.",
+    p9_h4: "04 · 5-Axis CNC Tooling Board",
+    p9_d4: "Milled directly from CAD, the solid, stable tooling board captures exact surfaces, radii, and datum features.",
+    p9_h5: "05 · Master Hand Finishing",
+    p9_d5: "On the CNC buck, the master coachbuilder sharpens light edges, creases, and flanges — 0 g body filler.",
+    p9_h6: "06 · Final 3D Validation (< 0.02 mm)",
+    p9_d6: "Optical nominal-to-actual comparison in solid tolerance green proves zero-deviation fitment — Plug & Play ready.",
+    p9_h7: "07 · Ready-to-Install Class-A Panel",
+    p9_d7: "Pure work-hardened bare metal with 100% original look and superior dent resistance (+35%).",
     hf1: "Large panels up to 3.5 m seamless",
     hf2: "Elastic work hardening",
     hf3: "Hand forming on tooling board",
@@ -872,6 +920,143 @@ if (heritageSection && heritageStage) {
         end: "bottom 30%",
         scrub: true,
         onUpdate: (self) => renderProgress(self.progress)
+      });
+    }
+  }
+}
+
+// 7-Stage Studio Process Chain (Order A — comparison block directly below 3-stage transform)
+const p9Section = document.getElementById("heritageProcess9");
+const p9Stage = document.getElementById("p9Stage");
+if (p9Section && p9Stage) {
+  const p9Cyan = document.getElementById("p9LaserCyan");
+  const p9Horiz = document.getElementById("p9LaserHoriz");
+  const p9Copper = document.getElementById("p9LaserCopper");
+  const p9Green = document.getElementById("p9LaserGreen");
+  const p9White = document.getElementById("p9LaserWhite");
+  const p9Badge = document.getElementById("p9Badge");
+  const p9Pct = document.getElementById("p9Pct");
+  const p9Scrubber = document.getElementById("p9Scrubber");
+  const p9Ticks = p9Section.querySelectorAll(".p9-tick");
+  const p9CapTitle = document.getElementById("p9CaptionTitle");
+  const p9CapDesc = document.getElementById("p9CaptionDesc");
+
+  const STEPS_META = [
+    { h: "p9_h1", d: "p9_d1", b: "01", t: "p9_t1", badgeCls: "scroll-hud__badge--copper" },
+    { h: "p9_h2", d: "p9_d2", b: "02", t: "p9_t2", badgeCls: "scroll-hud__badge--cyan" },
+    { h: "p9_h3", d: "p9_d3", b: "03", t: "p9_t3", badgeCls: "scroll-hud__badge--cyan" },
+    { h: "p9_h4", d: "p9_d4", b: "04", t: "p9_t4", badgeCls: "scroll-hud__badge--cyan" },
+    { h: "p9_h5", d: "p9_d5", b: "05", t: "p9_t5", badgeCls: "scroll-hud__badge--copper" },
+    { h: "p9_h6", d: "p9_d6", b: "06", t: "p9_t6", badgeCls: "scroll-hud__badge--green" },
+    { h: "p9_h7", d: "p9_d7", b: "07", t: "p9_t7", badgeCls: "" }
+  ];
+
+  let p9St = null;
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+
+  const hideLasers = () => {
+    [p9Cyan, p9Horiz, p9Copper, p9Green, p9White].forEach((el) => el?.classList.remove("is-visible"));
+  };
+
+  const renderP9 = (rawP, syncScrubber = true) => {
+    const p = clamp01(rawP);
+    const seg = p * 6; // 6 transitions between 7 stages
+
+    const w2 = clamp01(seg - 0) * 100;
+    const w3 = clamp01(seg - 1) * 100;
+    const w4 = clamp01(seg - 2) * 100;
+    const w5 = clamp01(seg - 3) * 100;
+    const w6 = clamp01(seg - 4) * 100;
+    const w7 = clamp01(seg - 5) * 100;
+
+    p9Stage.style.setProperty("--w2", `${w2.toFixed(2)}%`);
+    p9Stage.style.setProperty("--w3", `${w3.toFixed(2)}%`);
+    p9Stage.style.setProperty("--w4", `${w4.toFixed(2)}%`);
+    p9Stage.style.setProperty("--w5", `${w5.toFixed(2)}%`);
+    p9Stage.style.setProperty("--w6", `${w6.toFixed(2)}%`);
+    p9Stage.style.setProperty("--w7", `${w7.toFixed(2)}%`);
+
+    hideLasers();
+    if (w2 > 1 && w2 < 99 && p9Cyan) {
+      p9Cyan.style.left = `${w2.toFixed(2)}%`;
+      p9Cyan.classList.add("is-visible");
+    } else if (w3 > 1 && w3 < 99 && p9Cyan) {
+      p9Cyan.style.left = `${w3.toFixed(2)}%`;
+      p9Cyan.classList.add("is-visible");
+    } else if (w4 > 1 && w4 < 99 && p9Horiz) {
+      p9Horiz.style.top = `${(100 - w4).toFixed(2)}%`;
+      p9Horiz.classList.add("is-visible");
+    } else if (w5 > 1 && w5 < 99 && p9Copper) {
+      p9Copper.style.left = `${w5.toFixed(2)}%`;
+      p9Copper.classList.add("is-visible");
+    } else if (w6 > 1 && w6 < 99 && p9Green) {
+      p9Green.style.left = `${w6.toFixed(2)}%`;
+      p9Green.classList.add("is-visible");
+    } else if (w7 > 1 && w7 < 99 && p9White) {
+      p9White.style.left = `${w7.toFixed(2)}%`;
+      p9White.classList.add("is-visible");
+    }
+
+    const activeIdx = Math.min(6, Math.round(seg));
+    const meta = STEPS_META[activeIdx];
+    const dict = TRANSLATIONS[currentLang];
+
+    if (p9Badge) {
+      p9Badge.textContent = `${meta.b} · ${dict[meta.t]}`;
+      p9Badge.className = "scroll-hud__badge" + (meta.badgeCls ? ` ${meta.badgeCls}` : "");
+    }
+    if (p9Pct) p9Pct.textContent = `${Math.round(p * 100)} %`;
+    if (p9CapTitle) p9CapTitle.textContent = dict[meta.h];
+    if (p9CapDesc) p9CapDesc.textContent = dict[meta.d];
+    if (syncScrubber && p9Scrubber) p9Scrubber.value = String(Math.round(p * 100));
+    p9Ticks.forEach((btn, i) => btn.classList.toggle("is-active", i === activeIdx));
+  };
+
+  renderP9(0);
+
+  if (p9Scrubber) {
+    p9Scrubber.addEventListener("input", () => {
+      const p = Number(p9Scrubber.value) / 100;
+      renderP9(p, false);
+      if (p9St && window.innerWidth >= 960) {
+        const y = p9St.start + (p9St.end - p9St.start) * p;
+        window.scrollTo({ top: y, behavior: "auto" });
+      }
+    });
+  }
+
+  p9Ticks.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.p9Step || 0);
+      const p = idx / 6;
+      if (p9St && window.innerWidth >= 960) {
+        const y = p9St.start + (p9St.end - p9St.start) * p;
+        window.scrollTo({ top: y, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      } else {
+        renderP9(p);
+      }
+    });
+  });
+
+  if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
+    gsap.registerPlugin(ScrollTrigger);
+    if (window.innerWidth >= 960) {
+      p9St = ScrollTrigger.create({
+        trigger: p9Section,
+        start: "top top+=72",
+        end: "+=260%",
+        pin: true,
+        scrub: 0.35,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => renderP9(self.progress)
+      });
+    } else {
+      p9St = ScrollTrigger.create({
+        trigger: p9Stage,
+        start: "top 80%",
+        end: "bottom 25%",
+        scrub: true,
+        onUpdate: (self) => renderP9(self.progress)
       });
     }
   }
