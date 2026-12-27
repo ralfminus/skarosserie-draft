@@ -47,7 +47,6 @@ const TRANSLATIONS = {
     ad_p1: "Schadteil, Gegenseite oder Clay-Modell: Wir digitalisieren berührungslos und rekonstruieren die exakte Soll-Geometrie am Computer.",
     ad_p2: "5-Achs-CNC-Ureol-Tooling & Streckziehen: Nur ein Positivwerkzeug für homogene Kaltverfestigung und hohe Beulsteifigkeit („Invisible Resilience“).",
     ad_p3: "Einbaufertiges Blankblech-Neuteil: 100 % originale Optik, Plug & Play für Restauratoren und geprüfte OEM-Toleranzen bis < 0,02 mm.",
-    diag_cap: "Skarosserie Prozesskette: Phase 1 Digitale Genese · Phase 2 Präzisionsformung · Phase 3 Strukturfusion · Phase 4 Finale Validierung",
 
     rail_eyebrow: "Manufaktur-Rundgang",
     rail_title: "Sechs Einblicke in echtes Blech.",
@@ -77,7 +76,6 @@ const TRANSLATIONS = {
     hc_p1: "<strong>3D-Forensik:</strong> Berührungsloser Scan von Fragmenten, beschädigten Originalen oder der intakten Gegenseite auf &lt; 0,02 mm.",
     hc_p2: "<strong>Invisible Resilience &amp; Metal Memory:</strong> Gleichmäßige Kaltverfestigung beim Streckziehen für höhere Beulsteifigkeit als das historische Originalblech.",
     hc_p3: "<strong>Plug &amp; Play für Restauratoren:</strong> Exakte Schnittstellen und Radien ersparen Ihrer Werkstatt dutzende teure Anpassungsstunden.",
-    hdiag_cap: "Von der digitalen Genese bis zur finalen Validierung — kompromisslose Blechkunst für Legenden",
     hf1: "Großflächen bis 3,5 m ohne Stückelung",
     hf2: "Elastisches Verdichten (Kaltverfestigung)",
     hf3: "Treiben im Spannrahmen",
@@ -338,7 +336,6 @@ const TRANSLATIONS = {
     ad_p1: "Damaged panel, opposite side, or clay model: non-contact digitization and exact CAD reconstruction of the target geometry.",
     ad_p2: "5-axis CNC tooling & stretch forming: a single positive die delivers homogeneous work hardening and superior dent resistance (“Invisible Resilience”).",
     ad_p3: "Ready-to-fit bare-metal panel: 100% original look, Plug & Play for restorers, and verified OEM tolerances down to < 0.02 mm.",
-    diag_cap: "Skarosserie Process Chain: Phase 1 Digital Genesis · Phase 2 Precision Forming · Phase 3 Structural Fusion · Phase 4 Final Validation",
 
     rail_eyebrow: "Manufactory Tour",
     rail_title: "Six insights into real sheet metal.",
@@ -368,7 +365,6 @@ const TRANSLATIONS = {
     hc_p1: "<strong>3D Forensics:</strong> Non-contact blue-light scanning of fragments, damaged originals, or intact opposite sides down to &lt; 0.02 mm.",
     hc_p2: "<strong>Invisible Resilience &amp; Metal Memory:</strong> Homogeneous work hardening via stretch forming delivers higher dent resistance than historical factory sheet metal.",
     hc_p3: "<strong>Plug &amp; Play for Restorers:</strong> Exact interfaces and radii save your workshop dozens of expensive fitting hours.",
-    hdiag_cap: "From digital genesis to final validation — uncompromising metal craft for legends",
     hf1: "Large panels up to 3.5 m seamless",
     hf2: "Elastic work hardening",
     hf3: "Hand forming in jig",
