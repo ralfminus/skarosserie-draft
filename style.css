@@ -2064,6 +2064,224 @@ body.theme-cinema-header .nav-link[aria-current="page"]::after {
   margin-top: var(--s2);
 }
 
+/* ==========================================================================
+   3-STAGE SCROLL TRANSFORMATION (heritage.html)
+   Schadteil -> Cyan Laser 3D-Scan Mesh -> White Laser Class-A Blankblech
+   ========================================================================== */
+.scroll-transform-section {
+  background-color: var(--cinema);
+  color: var(--cinema-text);
+  padding-block: var(--s8);
+  overflow: hidden;
+}
+
+@media (min-width: 960px) {
+  .scroll-transform-section {
+    padding-block: var(--s6) var(--s8);
+  }
+}
+
+.scroll-transform-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-bottom: var(--s4);
+}
+
+.scroll-stage {
+  position: relative;
+  width: 100%;
+  max-height: 62vh;
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+  overflow: hidden;
+  background-color: #0E1113;
+  border: 1px solid var(--line-dark);
+  --scan: 0%;
+  --metal: 0%;
+}
+
+.scroll-stage__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+  will-change: clip-path;
+}
+
+.scroll-stage__layer--rust {
+  z-index: 1;
+}
+
+.scroll-stage__layer--scan {
+  z-index: 2;
+  clip-path: inset(0 calc(100% - var(--scan, 0%)) 0 0);
+}
+
+.scroll-stage__layer--metal {
+  z-index: 3;
+  clip-path: inset(0 calc(100% - var(--metal, 0%)) 0 0);
+}
+
+.scroll-laser {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  z-index: 5;
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.scroll-laser.is-visible {
+  opacity: 1;
+}
+
+.scroll-laser--cyan {
+  left: var(--scan, 0%);
+  background-color: #7DF7FF;
+  box-shadow: 0 0 12px 2px rgba(56, 232, 255, 0.9), 0 0 36px 8px rgba(56, 232, 255, 0.45);
+}
+
+.scroll-laser--white {
+  left: var(--metal, 0%);
+  background-color: #FFFFFF;
+  box-shadow: 0 0 12px 2px rgba(255, 255, 255, 0.95), 0 0 34px 7px rgba(210, 235, 255, 0.45);
+}
+
+.scroll-hud {
+  position: absolute;
+  inset-block-start: var(--s2);
+  inset-inline: var(--s2);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  pointer-events: none;
+}
+
+.scroll-hud__badge {
+  padding: 6px 12px;
+  background-color: rgba(14, 17, 19, 0.82);
+  border: 1px solid rgba(246, 245, 242, 0.22);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cinema-text);
+}
+
+.scroll-hud__badge--cyan {
+  color: #7DF7FF;
+  border-color: rgba(100, 244, 255, 0.45);
+}
+
+.scroll-scrubber-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-top: var(--s2);
+}
+
+.scroll-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(246, 245, 242, 0.18);
+  outline: none;
+  cursor: pointer;
+}
+
+.scroll-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background-color: var(--heritage-dark);
+  border: 2px solid #FFFFFF;
+  cursor: ew-resize;
+}
+
+.scroll-scrubber::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 0;
+  background-color: var(--heritage-dark);
+  border: 2px solid #FFFFFF;
+  cursor: ew-resize;
+}
+
+.scroll-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+
+@media (min-width: 768px) {
+  .scroll-steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s3);
+  }
+}
+
+.scroll-step {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  padding: var(--s2) var(--s3);
+  background: rgba(246, 245, 242, 0.03);
+  border: none;
+  border-top: 2px solid var(--line-dark);
+  color: var(--cinema-muted);
+  transition: color 200ms var(--ease), border-color 200ms var(--ease), background-color 200ms var(--ease);
+}
+
+.scroll-step:hover,
+.scroll-step.is-active {
+  color: var(--cinema-text);
+  background: rgba(246, 245, 242, 0.07);
+  border-top-color: var(--heritage-dark);
+}
+
+.scroll-step[data-phase="scan"].is-active {
+  border-top-color: #64F4FF;
+}
+
+.scroll-step[data-phase="metal"].is-active {
+  border-top-color: #FFFFFF;
+}
+
+.scroll-step__num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--heritage-dark);
+}
+
+.scroll-step[data-phase="scan"] .scroll-step__num {
+  color: #64F4FF;
+}
+
+.scroll-step[data-phase="metal"] .scroll-step__num {
+  color: #FFFFFF;
+}
+
+.scroll-step__desc {
+  font-size: 0.875rem;
+  line-height: 1.48;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

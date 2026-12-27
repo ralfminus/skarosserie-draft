@@ -179,34 +179,48 @@
       </div>
     </section>
 
-    <!-- 3-STUFEN-TRANSFORMATION & 4-PHASEN-PROZESSGRAFIK (#0E0E0D Deep Carbon) -->
-    <section class="chapter chapter--cinema">
+    <!-- 3-STUFEN-SCROLL-ANIMATION (#0E0E0D Deep Carbon) -->
+    <section class="scroll-transform-section" id="heritageTransform" aria-labelledby="heritageTransformTitle">
       <div class="container">
-        <div class="ad-showcase">
-          <div class="ad-showcase__media">
-            <img src="assets/anzeige-impossible-part.jpg" alt="3-Stufen-Transformation: Verrostetes Originalteil, 3D-Scan Wireframe und perfektes Blankblech-Neuteil" loading="lazy">
+        <div class="scroll-transform-head">
+          <div>
+            <span class="eyebrow" data-i18n="hc_eyebrow">The Impossible Part · Reborn in Metal</span>
+            <h2 class="serif" id="heritageTransformTitle" style="font-size:clamp(2.1rem, 4.4vw, 3.6rem); margin-top:var(--s1);" data-i18n="hc_title">Vom verlorenen Original zum perfekten Blankblech.</h2>
           </div>
-          <div class="ad-showcase__stack">
-            <div>
-              <span class="eyebrow" data-i18n="hc_eyebrow">The Impossible Part · Reborn in Metal</span>
-              <h2 class="serif" style="font-size:clamp(2.3rem, 4.8vw, 4.1rem); margin-top:var(--s2);" data-i18n="hc_title">Vom verlorenen Original zum perfekten Blankblech.</h2>
-              <p class="lead" style="margin-top:var(--s2);" data-i18n="hc_lead">Anstelle eines ungenauen Vergleichs zeigen wir unsere echte Arbeitsweise in drei klaren Stufen: verformtes Schadteil, digitaler 3D-Zwilling und kaltverfestigtes Class-A-Neuteil.</p>
-            </div>
-            <ul class="ad-points">
-              <li>
-                <span class="ad-points__num">01</span>
-                <span data-i18n="hc_p1"><strong>3D-Forensik:</strong> Berührungsloser Scan von Fragmenten, beschädigten Originalen oder der intakten Gegenseite auf &lt; 0,02 mm.</span>
-              </li>
-              <li>
-                <span class="ad-points__num">02</span>
-                <span data-i18n="hc_p2"><strong>Invisible Resilience &amp; Metal Memory:</strong> Gleichmäßige Kaltverfestigung beim Streckziehen für höhere Beulsteifigkeit als das historische Originalblech.</span>
-              </li>
-              <li>
-                <span class="ad-points__num">03</span>
-                <span data-i18n="hc_p3"><strong>Plug &amp; Play für Restauratoren:</strong> Exakte Schnittstellen und Radien ersparen Ihrer Werkstatt dutzende teure Anpassungsstunden.</span>
-              </li>
-            </ul>
+          <span class="mono" style="font-size:0.72rem; color:var(--cinema-muted); letter-spacing:0.12em;" data-i18n="ht_hint">SCROLLEN ODER STUFE WÄHLEN ↓</span>
+        </div>
+
+        <div class="scroll-stage" id="heritageScrollStage">
+          <img class="scroll-stage__layer scroll-stage__layer--rust" src="assets/heritage-scroll-1-schadteil.jpg" alt="Stufe 1: Korrodiertes rotes Original-Kotflügel-Schadteil auf der Spannvorrichtung">
+          <img class="scroll-stage__layer scroll-stage__layer--scan" src="assets/heritage-scroll-2-scan.jpg" alt="Stufe 2: Digitales 3D-Scan-Triangulationsnetz über dem Kotflügel">
+          <img class="scroll-stage__layer scroll-stage__layer--metal" src="assets/heritage-scroll-3-neuteil.jpg" alt="Stufe 3: Fabrikneues kaltverfestigtes Class-A-Blankblech-Neuteil">
+          <div class="scroll-laser scroll-laser--cyan" id="laserCyan" aria-hidden="true"></div>
+          <div class="scroll-laser scroll-laser--white" id="laserWhite" aria-hidden="true"></div>
+          <div class="scroll-hud">
+            <span class="scroll-hud__badge" id="scrollPhaseBadge" data-i18n="ht_badge_1">01 · Schadteil-Befund</span>
+            <span class="scroll-hud__badge" id="scrollPctBadge">0 %</span>
           </div>
+        </div>
+
+        <div class="scroll-scrubber-wrap">
+          <span class="mono" style="font-size:0.68rem; color:var(--cinema-muted); letter-spacing:0.1em; white-space:nowrap;">01</span>
+          <input type="range" class="scroll-scrubber" id="heritageScrubber" min="0" max="100" value="0" aria-label="Transformationsphase manuell steuern">
+          <span class="mono" style="font-size:0.68rem; color:var(--cinema-muted); letter-spacing:0.1em; white-space:nowrap;">03</span>
+        </div>
+
+        <div class="scroll-steps">
+          <button type="button" class="scroll-step is-active" data-phase="rust" data-target="0">
+            <span class="scroll-step__num" data-i18n="ht_s1_t">01 · Original-Schadteil</span>
+            <span class="scroll-step__desc" data-i18n="hc_p1"><strong>3D-Forensik:</strong> Berührungsloser Scan von Fragmenten, beschädigten Originalen oder der intakten Gegenseite auf &lt; 0,02 mm.</span>
+          </button>
+          <button type="button" class="scroll-step" data-phase="scan" data-target="50">
+            <span class="scroll-step__num" data-i18n="ht_s2_t">02 · 3D-Digitalisierungsnetz</span>
+            <span class="scroll-step__desc" data-i18n="hc_p2"><strong>Invisible Resilience &amp; Metal Memory:</strong> Gleichmäßige Kaltverfestigung beim Streckziehen für höhere Beulsteifigkeit als das historische Originalblech.</span>
+          </button>
+          <button type="button" class="scroll-step" data-phase="metal" data-target="100">
+            <span class="scroll-step__num" data-i18n="ht_s3_t">03 · Class-A-Neuteil</span>
+            <span class="scroll-step__desc" data-i18n="hc_p3"><strong>Plug &amp; Play für Restauratoren:</strong> Exakte Schnittstellen und Radien ersparen Ihrer Werkstatt dutzende teure Anpassungsstunden.</span>
+          </button>
         </div>
       </div>
     </section>

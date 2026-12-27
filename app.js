@@ -76,6 +76,13 @@ const TRANSLATIONS = {
     hc_p1: "<strong>3D-Forensik:</strong> Berührungsloser Scan von Fragmenten, beschädigten Originalen oder der intakten Gegenseite auf &lt; 0,02 mm.",
     hc_p2: "<strong>Invisible Resilience &amp; Metal Memory:</strong> Gleichmäßige Kaltverfestigung beim Streckziehen für höhere Beulsteifigkeit als das historische Originalblech.",
     hc_p3: "<strong>Plug &amp; Play für Restauratoren:</strong> Exakte Schnittstellen und Radien ersparen Ihrer Werkstatt dutzende teure Anpassungsstunden.",
+    ht_hint: "SCROLLEN ODER STUFE WÄHLEN ↓",
+    ht_badge_1: "01 · Schadteil-Befund",
+    ht_badge_2: "02 · 3D-Scan & Flächenrückführung",
+    ht_badge_3: "03 · Class-A-Blankblech",
+    ht_s1_t: "01 · Original-Schadteil",
+    ht_s2_t: "02 · 3D-Digitalisierungsnetz",
+    ht_s3_t: "03 · Class-A-Neuteil",
     hf1: "Großflächen bis 3,5 m ohne Stückelung",
     hf2: "Elastisches Verdichten (Kaltverfestigung)",
     hf3: "Handformung am Ureol-Werkzeug",
@@ -365,6 +372,13 @@ const TRANSLATIONS = {
     hc_p1: "<strong>3D Forensics:</strong> Non-contact blue-light scanning of fragments, damaged originals, or intact opposite sides down to &lt; 0.02 mm.",
     hc_p2: "<strong>Invisible Resilience &amp; Metal Memory:</strong> Homogeneous work hardening via stretch forming delivers higher dent resistance than historical factory sheet metal.",
     hc_p3: "<strong>Plug &amp; Play for Restorers:</strong> Exact interfaces and radii save your workshop dozens of expensive fitting hours.",
+    ht_hint: "SCROLL OR SELECT STAGE ↓",
+    ht_badge_1: "01 · Original Damage",
+    ht_badge_2: "02 · 3D Scan & Surfacing",
+    ht_badge_3: "03 · Class-A Bare Metal",
+    ht_s1_t: "01 · Damaged Original",
+    ht_s2_t: "02 · 3D Scan Wireframe",
+    ht_s3_t: "03 · Class-A New Panel",
     hf1: "Large panels up to 3.5 m seamless",
     hf2: "Elastic work hardening",
     hf3: "Hand forming on tooling board",
@@ -762,6 +776,106 @@ document.querySelectorAll("[data-stage-process]").forEach((container) => {
     tab.addEventListener("mouseenter", () => activate(tab.dataset.stage));
   });
 });
+
+// 3-Stage Scroll-Linked Heritage Transformation (Rust -> 3D Scan Mesh -> Bare Metal)
+const heritageSection = document.getElementById("heritageTransform");
+const heritageStage = document.getElementById("heritageScrollStage");
+if (heritageSection && heritageStage) {
+  const laserCyan = document.getElementById("laserCyan");
+  const laserWhite = document.getElementById("laserWhite");
+  const phaseBadge = document.getElementById("scrollPhaseBadge");
+  const pctBadge = document.getElementById("scrollPctBadge");
+  const scrubber = document.getElementById("heritageScrubber");
+  const stepBtns = heritageSection.querySelectorAll(".scroll-step");
+
+  let stInstance = null;
+
+  const renderProgress = (rawP, syncScrubber = true) => {
+    const p = Math.max(0, Math.min(1, rawP));
+    const scanPct = Math.max(0, Math.min(1, p / 0.5)) * 100;
+    const metalPct = Math.max(0, Math.min(1, (p - 0.5) / 0.5)) * 100;
+
+    heritageStage.style.setProperty("--scan", `${scanPct.toFixed(2)}%`);
+    heritageStage.style.setProperty("--metal", `${metalPct.toFixed(2)}%`);
+
+    if (laserCyan) laserCyan.classList.toggle("is-visible", scanPct > 1 && scanPct < 99);
+    if (laserWhite) laserWhite.classList.toggle("is-visible", metalPct > 1 && metalPct < 99);
+
+    const dict = TRANSLATIONS[currentLang];
+    let activeIdx = 0;
+    if (p < 0.28) {
+      activeIdx = 0;
+      if (phaseBadge) {
+        phaseBadge.textContent = dict.ht_badge_1;
+        phaseBadge.classList.remove("scroll-hud__badge--cyan");
+      }
+    } else if (p < 0.78) {
+      activeIdx = 1;
+      if (phaseBadge) {
+        phaseBadge.textContent = dict.ht_badge_2;
+        phaseBadge.classList.add("scroll-hud__badge--cyan");
+      }
+    } else {
+      activeIdx = 2;
+      if (phaseBadge) {
+        phaseBadge.textContent = dict.ht_badge_3;
+        phaseBadge.classList.remove("scroll-hud__badge--cyan");
+      }
+    }
+
+    if (pctBadge) pctBadge.textContent = `${Math.round(p * 100)} %`;
+    if (syncScrubber && scrubber) scrubber.value = String(Math.round(p * 100));
+    stepBtns.forEach((b, i) => b.classList.toggle("is-active", i === activeIdx));
+  };
+
+  renderProgress(0);
+
+  if (scrubber) {
+    scrubber.addEventListener("input", () => {
+      const p = Number(scrubber.value) / 100;
+      renderProgress(p, false);
+      if (stInstance && window.innerWidth >= 960) {
+        const y = stInstance.start + (stInstance.end - stInstance.start) * p;
+        window.scrollTo({ top: y, behavior: "auto" });
+      }
+    });
+  }
+
+  stepBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = Number(btn.dataset.target || 0) / 100;
+      if (stInstance && window.innerWidth >= 960) {
+        const y = stInstance.start + (stInstance.end - stInstance.start) * p;
+        window.scrollTo({ top: y, behavior: prefersReducedMotion ? "auto" : "smooth" });
+      } else {
+        renderProgress(p);
+      }
+    });
+  });
+
+  if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
+    gsap.registerPlugin(ScrollTrigger);
+    if (window.innerWidth >= 960) {
+      stInstance = ScrollTrigger.create({
+        trigger: heritageSection,
+        start: "top top+=72",
+        end: "+=170%",
+        pin: true,
+        scrub: 0.35,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => renderProgress(self.progress)
+      });
+    } else {
+      stInstance = ScrollTrigger.create({
+        trigger: heritageStage,
+        start: "top 80%",
+        end: "bottom 30%",
+        scrub: true,
+        onUpdate: (self) => renderProgress(self.progress)
+      });
+    }
+  }
+}
 
 // GSAP Scroll-Pinned Horizontal Manufactory Filmstrip (desktop)
 const railSection = document.getElementById("railSection");
